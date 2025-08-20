@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diego Góes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #D4AF37;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23333" x="0" y="0" width="100" height="100"/><path fill="%23D4AF37" opacity="0.2" d="M0 0L100 100M100 0L0 100"/></svg>');
+            background-size: cover;
+        }
+        
+        body.inicio {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect fill="%23222" x="0" y="0" width="200" height="200"/><text x="50%" y="50%" font-family="Arial" font-size="20" fill="%23D4AF37" text-anchor="middle" dominant-baseline="middle">DIEGO GÓES</text></svg>');
+        }
+        
+        body.tecnologia {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect fill="%23152f6e" x="0" y="0" width="200" height="200"/><text x="50%" y="40%" font-family="Arial" font-size="12" fill="%23ffffff" text-anchor="middle">TECHNOLOGY</text><text x="50%" y="50%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Alan Turing</text><text x="50%" y="60%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Grace Hopper</text><text x="50%" y="70%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Tim Berners-Lee</text></svg>');
+        }
+        
+        body.psicanalise {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect fill="%23411e62" x="0" y="0" width="200" height="200"/><text x="50%" y="40%" font-family="Arial" font-size="12" fill="%23ffffff" text-anchor="middle">PSICANÁLISE</text><text x="50%" y="50%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Sigmund Freud</text><text x="50%" y="60%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Carl Jung</text><text x="50%" y="70%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Jacques Lacan</text></svg>');
+        }
+        
+        body.filosofia {
+            background-image: linear-gradient(rgada(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect fill="%23264e2d" x="0" y="0" width="200" height="200"/><text x="50%" y="40%" font-family="Arial" font-size="12" fill="%23ffffff" text-anchor="middle">FILOSOFIA</text><text x="50%" y="50%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Aristóteles</text><text x="50%" y="60%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Platão</text><text x="50%" y="70%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Sócrates</text></svg>');
+        }
+        
+        body.historia {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect fill="%23733c28" x="0" y="0" width="200" height="200"/><text x="50%" y="40%" font-family="Arial" font-size="12" fill="%23ffffff" text-anchor="middle">HISTÓRIA</text><text x="50%" y="50%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Heródoto</text><text x="50%" y="60%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Tucídides</text><text x="50%" y="70%" font-family="Arial" font-size="10" fill="%23aaaaaa" text-anchor="middle">Karl Marx</text></svg>');
+        }
+        
+        header {
+            text-align: center;
+            margin: 30px 0;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #D4AF37, 0 0 20px #D4AF37, 0 0 30px #D4AF37;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #D4AF37, #FFD700, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% { text-shadow: 0 0 10px #D4AF37, 0 0 20px #D4AF37; }
+            50% { text-shadow: 0 0 20px #D4AF37, 0 0 30px #D4AF37, 0 0 40px #D4AF37; }
+            100% { text-shadow: 0 0 10px #D4AF37, 0 0 20px #D4AF37; }
+        }
+        
+        .subtitulo {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #FFD700;
+            text-shadow: 0 0 5px #D4AF37;
+        }
+        
+        .abas-container {
+            display: flex;
+            justify-content: center;
+            width: 80%;
+            max-width: 900px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .aba {
+            background: linear-gradient(145deg, #c0c0c0, #a0a0a0);
+            color: #000;
+            padding: 15px 30px;
+            margin: 0 10px 10px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-align: center;
+            min-width: 180px;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            border: 2px solid #D4AF37;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .aba::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .aba:hover::before {
+            left: 100%;
+        }
+        
+        .aba:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.5);
+            color: #000;
+        }
+        
+        .aba.ativa {
+            background: linear-gradient(145deg, #D4AF37, #FFD700);
+            color: #000;
+            box-shadow: 0 0 15px #D4AF37;
+        }
+        
+        .conteudo {
+            background: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+            width: 80%;
+            max-width: 900px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            color: #ccc;
+            min-height: 300px;
+            border: 1px solid #D4AF37;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .conteudo::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #D4AF37, transparent, #D4AF37, transparent, #D4AF37);
+            z-index: -1;
+            animation: borderAnimation 3s linear infinite;
+            background-size: 400%;
+        }
+        
+        @keyframes borderAnimation {
+            0% { background-position: 0 0; }
+            100% { background-position: 400% 0; }
+        }
+        
+        .aba-conteudo {
+            display: none;
+        }
+        
+        .aba-conteudo.ativa {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .conteudo h2 {
+            color: #D4AF37;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .conteudo p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .conteudo p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .destaque {
+            color: #FFD700;
+            font-style: italic;
+            border-left: 3px solid #D4AF37;
+            padding-left: 15px;
+            margin: 20px 0;
+        }
+        
+        .citacao {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #D4AF37;
+            font-style: italic;
+        }
+        
+        .autor {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #FFD700;
+        }
+        
+        .filosofo {
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        .formacao-item {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 3px solid #D4AF37;
+        }
+        
+        .formacao-titulo {
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 5px;
+        }
+        
+        .formacao-instituicao {
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #aaa;
+        }
+        
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            color: #D4AF37;
+            width: 100%;
+            text-shadow: 0 0 5px #D4AF37;
+        }
+        
+        @media (max-width: 768px) {
+            .abas-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .aba {
+                width: 80%;
+                margin-bottom: 15px;
+            }
+            
+            .conteudo {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="inicio">
+    <header>
+        <h1>Diego Góes</h1>
+        <p class="subtitulo">Tecnologia • Psicanálise • Filosofia • História</p>
+    </header>
+    
+    <div class="abas-container">
+        <div class="aba ativa" data-aba="inicio">Início</div>
+        <div class="aba" data-aba="tecnologia">Tecnologia</div>
+        <div class="aba" data-aba="psicanalise">Psicanálise</div>
+        <div class="aba" data-aba="filosofia">Filosofia</div>
+        <div class="aba" data-aba="historia">História</div>
+    </div>
+    
+    <div class="conteudo">
+        <div id="inicio" class="aba-conteudo ativa">
+            <h2>Bem-vindo ao meu espaço!</h2>
+            
+            <p>Olá! Sou Diego Góes, e este é um lugar onde compartilho conhecimento, experiências e inspiração para quem busca aprender e crescer. Minha trajetória acadêmica é diversa, e cada passo me trouxe aprendizados únicos que quero dividir com você.</p>
+            
+            <div class="formacao-item">
+                <div class="formacao-titulo">Licenciado em História</div>
+                <div class="formacao-instituicao">Faculdade Sumaré</div>
+                <p>Aprendi que compreender o passado nos dá ferramentas poderosas para construir o futuro. Que você também encontre na História motivação para entender o mundo ao seu redor.</p>
+            </div>
+            
+            <div class="formacao-item">
+                <div class="formacao-titulo">Bacharel em Teologia</div>
+                <div class="formacao-instituicao">Faculdade UNIGRAN</div>
+                <p>A busca pelo conhecimento espiritual me ensinou que questionar, refletir e dialogar nos aproxima da sabedoria. Que você também encontre luz e clareza ao buscar respostas para suas próprias perguntas.</p>
+            </div>
+            
+            <div class="formacao-item">
+                <div class="formacao-titulo">Curso Livre em Psicanálise</div>
+                <div class="formacao-instituicao">IBPC</div>
+                <p>Descobri que o autoconhecimento é um caminho profundo e transformador. Que você se inspire a explorar sua mente e emoções, entendendo-se cada vez melhor.</p>
+            </div>
+            
+            <div class="formacao-item">
+                <div class="formacao-titulo">Gestão em TI (cursando)</div>
+                <div class="formacao-instituicao">Faculdade Sumaré</div>
+                <p>Acredito que a tecnologia é uma ferramenta de transformação. Que você se sinta motivado a usar o conhecimento em TI para criar soluções que façam diferença.</p>
+            </div>
+            
+            <div class="formacao-item">
+                <div class="formacao-titulo">Ciências de Dados (cursando)</div>
+                <div class="formacao-instituicao">Faculdade Univesp</div>
+                <p>Aprendendo que números e informações podem revelar histórias poderosas sobre a realidade. Que você veja no aprendizado contínuo uma forma de expandir seus horizontes e impactar o mundo.</p>
+            </div>
+            
+            <p>Aqui, meu objetivo é compartilhar aprendizado, curiosidade e inspiração, mostrando que buscar conhecimento é um caminho contínuo, emocionante e capaz de transformar vidas.</p>
+            
+            <p class="destaque">Sinta-se à vontade para explorar, aprender e se inspirar!</p>
+        </div>
+        
+        <div id="tecnologia" class="aba-conteudo">
+            <h2>O Homem e a Tecnologia: Entre o Ser e o Não-Ser</h2>
+            <p>Desde que o homem dominou o fogo, forjou metais e deu à pedra a forma da ferramenta, nasceu a aliança entre razão e invenção. Mas o que no princípio era simples prolongamento da mão — como diria Nietzsche, "um martelo para criar e destruir valores" — transformou-se em espelho da própria condição humana. A tecnologia não apenas serve, mas também interroga o ser.</p>
+            
+            <p class="destaque">"Kant, ao refletir sobre os limites da razão, poderia nos advertir: a tecnologia, como fruto do entendimento humano, precisa ser regulada pela moralidade, para que não transforme o homem em meio, mas o preserve como fim em si mesmo."</p>
+            
+            <p>No entanto, o que observamos é que a máquina — de Gutenberg à inteligência artificial — não se limita a ampliar horizontes, mas exige do homem uma contínua metamorfose. É o homem que se dobra, que aprende a falar a língua dos algoritmos, que ajusta o ritmo de sua vida à cadência das notificações.</p>
+            
+            <p>Bill Gates, com sua visão pragmática, compreendeu que o computador seria o novo livro de Kant: uma janela para o conhecimento universal, mas também um risco de aprisionamento se usado sem crítica. Do outro lado, Shakespeare, que em Hamlet fez ecoar a eterna pergunta — "Ser ou não ser, eis a questão" — poderia hoje perguntar: "Ser com a tecnologia ou ser dela prisioneiro?"</p>
+            
+            <p>Nietzsche, por sua vez, lembraria que o homem é um vir-a-ser, um criador de valores em constante superação. A tecnologia, nesse sentido, seria o novo campo de batalha do espírito humano. O perigo está em transformar-se em "último homem", aquele que já não cria, apenas consome, que troca a tragédia da existência pela anestesia da máquina.</p>
+            
+            <p>Entre a roda que girou a civilização e a inteligência artificial que nos interroga hoje, há uma linha tênue: a do poder. A tecnologia é, simultaneamente, promessa e ameaça, ponte e abismo. O homem moderno parece correr para adaptar-se a ela, como se temesse ficar para trás. Mas não seria este o momento de inverter a pergunta? Em vez de nos moldarmos à máquina, perguntar: como moldar a máquina ao humano?</p>
+            
+            <p class="destaque">"Assim, conclui-se que a tecnologia não é apenas questão de utilidade, mas de destino. Ela coloca diante de nós o dilema fundamental: ser ou não ser com a tecnologia."</p>
+            
+            <p>Ser com a tecnologia é erguer-se acima da dependência, usá-la como instrumento de criação, de liberdade, de arte. Não ser com a tecnologia é entregar-se ao automatismo, perder-se no fluxo de dados, abdicar da grandeza trágica da existência.</p>
+            
+            <p>Eis o ponto em que Nietzsche, Kant, Gates e Shakespeare convergiriam: a tecnologia não responde por nós. Ela apenas nos devolve a pergunta — o que queremos ser?</p>
+        </div>
+        
+        <div id="psicanalise" class="aba-conteudo">
+            <h2>A História da Psicanálise: Entre Freud, Lacan e Winnicott</h2>
+            
+            <p>A psicanálise nasce no final do século XIX, quando Sigmund Freud ousou atravessar as fronteiras do pensamento médico e filosófico de seu tempo. Em um mundo que acreditava na supremacia da razão, Freud escutou o que estava para além da consciência: os lapsos, os sonhos, os sintomas, os esquecimentos — sinais de uma outra cena psíquica, invisível, mas determinante. O inconsciente, até então um território obscuro, foi revelado como palco de desejos recalcados e forças pulsionais que atravessam o sujeito.</p>
+            
+            <div class="citacao">
+                "Freud rompeu com a ilusão de que o homem é senhor de si. Se Copérnico havia mostrado que a Terra não é o center do universo, e Darwin, que o homem não é o ápice da criação divina, Freud revelou que nem sequer governamos nossa própria mente."
+                <div class="autor">- Reflexão sobre a Revolução Freudiana</div>
+            </div>
+            
+            <p>Essa descoberta inaugura a psicanálise: uma ciência da escuta, da palavra e do desejo.</p>
+            
+            <p>No século XX, Jacques Lacan retomou e radicalizou essa herança. Seu famoso retorno a Freud não foi um regresso, mas uma leitura renovada: para Lacan, o inconsciente é estruturado como uma linguagem. Assim, o sujeito não apenas fala, mas é falado pelo desejo do Outro. Entre o simbólico, o imaginário e o real, a psicanálise ganha novos contornos, mostrando que o sujeito não é uma unidade plena, mais uma falta em movimento, uma fissura habitada pela linguagem.</p>
+            
+            <p>Donald Winnicott, por sua vez, abriu outro horizonte, ao iluminar o espaço entre o bebê e o ambiente. O "objeto transicional", o "espaço potencial" e a importância do cuidado materno revelam que o inconsciente não se limita ao interior do indivíduo, mas se constitui no laço com o outro. A criatividade, o brincar, a possibilidade de ser — tudo isso nasce no espaço intermediário entre o sujeito e o mundo, onde a psicanálise encontra sua dimensão mais viva e humana.</p>
+            
+            <div class="citacao">
+                "Freud, Lacan e Winnicott, cada qual a seu modo, mostram que a psicanálise não é apenas uma teoria clínica, mas uma filosofia da existência."
+                <div class="autor">- A Profundidade da Psicanálise</div>
+            </div>
+            
+            <p>Ela nos obriga a reconhecer que o homem não é transparente a si mesmo, que o eu consciente é apenas a ponta de um iceberg submerso em águas desconhecidas.</p>
+            
+            <p>E aqui chegamos à reflexão derradeira: o inconsciente é a terceira ferida narcísica da humanidade. Copérnico retirou-nos do centro do cosmos; Darwin, da centralidade da criação; e Freud, da ilusão de sermos senhores absolutos da razão. Saber que há em nós uma força que nos ultrapassa, que nos move sem que a dominemos, é reconhecer a fragilidade e, ao mesmo tempo, a profundidade do humano.</p>
+            
+            <p class="destaque">A psicanálise, assim, não é apenas um saber sobre doenças, mas um chamado: escutar o inconsciente é escutar a própria condição de ser.</p>
+            
+            <p>Afinal, a terceira ferida não nos diminui; ela nos convida a suportar o enigma que nos habita.</p>
+        </div>
+        
+        <div id="filosofia" class="aba-conteudo">
+            <h2>A Filosofia: Entre o Pensar e o Viver</h2>
+            
+            <p>A filosofia nasceu do espanto, como nos recorda <span class="filosofo">Aristóteles</span>. Foi quando o homem, diante do mistério da existência e da ordem do cosmos, ousou perguntar: por quê? Na Grécia antiga, entre mitos e deuses, surgiu um outro modo de pensar, baseado não em narrativas divinas, mas na razão e no diálogo.</p>
+            
+            <p><span class="filosofo">Sócrates</span>, que nunca escreveu uma linha, fez da palavra viva sua arma. Caminhando pelas ruas de Atenas, interrogava cidadãos e jovens, expondo a fragilidade de suas certezas. "Conhece-te a ti mesmo", dizia, não como conselho moral, mas como desafio existencial: buscar a verdade dentro do próprio pensamento. Sua morte, pela cicuta, foi também o nascimento da filosofia como coragem — coragem de pensar contra o poder e contra a opinião.</p>
+            
+            <p><span class="filosofo">Platão</span>, seu discípulo, transformou os diálogos socráticos em obra escrita, erguendo um dos pilares do pensamento ocidental. Com a alegoria da caverna, mostrou que a maioria dos homens vive entre sombras, acreditando serem a realidade. A filosofia, então, é o caminho da ascensão: da opinião à ideia, do visível ao invisível, da aparência à essência.</p>
+            
+            <p><span class="filosofo">Aristóteles</span>, discípulo de Platão, tomou outro rumo. Se o mestre olhava para o mundo das ideias, Aristóteles voltava-se para o mundo real, para a experiência concreta. Criou a lógica, sistematizou a ética, a política e a metafísica, tornando-se o grande organizador do saber. Para ele, a filosofia era busca do bem viver, e a virtude, o equilíbrio entre os excessos.</p>
+            
+            <p>Séculos depois, já em outro horizonte histórico, <span class="filosofo">Michel Foucault</span> mostrou que a filosofia não é apenas teoria, mas também prática de liberdade. Sua genealogia do poder revelou que a razão, tão exaltada na modernidade, também constrói prisões invisíveis. Ao estudar a loucura, a sexualidade e as instituições, Foucault fez da filosofia uma crítica permanente, uma forma de resistir às formas sutis de dominação.</p>
+            
+            <p><span class="filosofo">Hannah Arendt</span>, por sua vez, ensinou que pensar é condição política. No século marcado pelo totalitarismo, ela viu como a ausência do pensamento crítico levou homens comuns a cometerem atrocidades. Para Arendt, a filosofia é a arte de julgar, de compreender o mundo comum e agir nele com responsabilidade. Pensar, portanto, não é luxo, mas tarefa ética.</p>
+            
+            <p>A história da filosofia é a história de uma luta: contra o dogma, contra a ignorância, contra a servidão. É a insistência em perguntar, em duvidar, em não se conformar. Sua importância não está apenas nos sistemas criados, mas na experiência do pensamento como exercício de liberdade.</p>
+            
+            <p class="destaque">Concluímos que a filosofia não é um refúgio abstrato, mas um modo de habitar o mundo.</p>
+            
+            <p>Como Sócrates, ela incomoda; como Platão, ela eleva; como Aristóteles, ela organiza; como Foucault, ela denuncia; como Arendt, ela responsabiliza. A filosofia é, em última instância, um convite: pensar para poder ser.</p>
+        </div>
+        
+        <div id="historia" class="aba-conteudo">
+            <h2>A Importância da História: Vozes do Tempo</h2>
+            
+            <p>A história começa no canto. <span class="filosofo">Homero</span>, com sua poesia, fez da memória um poema eterno. A Ilíada e A Odisseia não são apenas narrativas de heróis, mais a forma pela qual os gregos deram sentido ao passado, transformando feitos e dores humanas em eternidade. Para Homero, a história é mito, é canto, é lembrança sagrada que não deixa o homem perder-se no esquecimento.</p>
+            
+            <p><span class="filosofo">Tucídides</span>, porém, rompeu com o mito. Na História da Guerra do Peloponeso, buscou compreender as causas reais dos acontecimentos. Deixou de lado deuses e oráculos para olhar homens e suas decisões. Assim, a história passou a ser análise racional, marcada pela crítica, pela busca de causas, pela compreensão de como o poder e os interesses moldam os destinos.</p>
+            
+            <p>Na Roma imperial, <span class="filosofo">Suetônio</span> fez da história o retrato do poder encarnado. Em A Vida dos Doze Césares, revelou la grandeza e a decadência dos governantes, mostrando que a história também é feita de paixões, vícios e virtudes humanas. Sua escrita lembra que o poder é carne e sangue, e que os destinos de povos inteiros podem caber no temperamento de um imperador.</p>
+            
+            <p>Séculos depois, a Escola dos Annales, na França, transformou novamente a visão histórica. <span class="filosofo">Lucien Febvre</span> e <span class="filosofo">Marc Bloch</span> defenderam que a história não é apenas feita de reis, guerras e datas, mas também das estruturas sociais, da vida cotidiana, da longa duração. Ao lado da história política, surge a história da mentalidade, da economia, do tempo lento que molda sociedades. A história, então, não é apenas evento, mas processo.</p>
+            
+            <p>No Brasil, <span class="filosofo">Sérgio Buarque de Holanda</span> trouxe um olhar original ao analisar a formação da sociedade brasileira. Em Raízes do Brasil, mostrou como a cordialidade, o personalismo e a adaptação às circunstâncias marcaram nosso modo de ser e nossas instituições. Já <span class="filosofo">Caio Prado Júnior</span>, com Formação do Brasil Contemporâneo, enxergou o país sob a lente da economia e da luta de classes, revelando que a colonização não foi simples encontro de culturas, mas um projeto voltado para a exploração.</p>
+            
+            <p><span class="filosofo">Karl Marx</span>, por sua vez, deu à história sua arma mais poderosa: a crítica da economia política. Para ele, "a história de todas as sociedades até hoje existentes é a história da luta de classes". O materialismo histórico transformou la narrativa em dialética: não apenas o relato do que aconteceu, mas a explicação das contradições que movem a humanidade. O passado não é neutro — é campo de disputa.</p>
+            
+            <p>Assim, de Homero a Marx, a história se revela múltipla: memória, análise, biografia, estrutura, crítica. Cada voz acrescenta um sentido, mas todas convergem em um ponto: sem história não há identidade, não há consciência, não há liberdade.</p>
+            
+            <p class="destaque">Concluímos, então, que a importância da história não é apenas compreender o que fomos, mas iluminar o que somos e o que podemos ser.</p>
+            
+            <p>A história é espelho e profecia: mostra o peso do passado, mas também a possibilidade de transformação. Como lembraria Marx, os homens fazem a própria história — ainda que não sob condições escolhidas por eles mesmos.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 Diego Góes - Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Seleciona todas as abas
+            const abas = document.querySelectorAll('.aba');
+            const body = document.querySelector('body');
+            
+            // Adiciona o evento de clique a cada aba
+            abas.forEach(aba => {
+                aba.addEventListener('click', function() {
+                    // Remove a classe 'ativa' de todas as abas
+                    abas.forEach(a => a.classList.remove('ativa'));
+                    
+                    // Adiciona a classe 'ativa' apenas à aba clicada
+                    this.classList.add('ativa');
+                    
+                    // Oculta todo o conteúdo das abas
+                    document.querySelectorAll('.aba-conteudo').forEach(conteudo => {
+                        conteudo.classList.remove('ativa');
+                    });
+                    
+                    // Mostra o conteúdo correspondente à aba clicada
+                    const abaId = this.getAttribute('data-aba');
+                    document.getElementById(abaId).classList.add('ativa');
+                    
+                    // Altera o fundo do body conforme a aba selecionada
+                    body.className = abaId;
+                });
+            });
+            
+            // Adiciona efeitos de hover dinâmicos
+            abas.forEach(aba => {
+                aba.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('ativa')) {
+                        this.style.transform = 'translateY(-5px)';
+                        this.style.transition = 'transform 0.3s ease';
+                    }
+                });
+                
+                aba.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('ativa')) {
+                        this.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+            
+            // Adiciona um efeito de digitação no título (opcional)
+            const titulo = document.querySelector('h1');
+            const textoOriginal = titulo.textContent;
+            titulo.textContent = '';
+            
+            let i = 0;
+            const velocidadeDigitação = 100;
+            
+            function digitar() {
+                if (i < textoOriginal.length) {
+                    titulo.textContent += textoOriginal.charAt(i);
+                    i++;
+                    setTimeout(digitar, velocidadeDigitação);
+                }
+            }
+            
+            // Inicia o efeito de digitação
+            setTimeout(digitar, 500);
+        });
+    </script>
+</body>
+</html>
